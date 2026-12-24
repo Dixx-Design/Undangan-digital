@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Wedding of Dimas & Nadya — Undangan Digital Eksklusif</title>
+  <meta name="description" content="Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu." />
+
+  <!-- Favicon SVG Inline: Cincin & Inisial Mewah -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060911'/%3E%3Ccircle cx='32' cy='34' r='16' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Cpolygon points='32,8 37,16 32,20 27,16' fill='%23d4af37'/%3E%3Ctext x='32' y='39' font-family='Georgia,serif' font-size='13' fill='%23f8fafc' text-anchor='middle'%3EDN%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. ROOT VARIABLES & RESET
+    ===================================================================== */
+    :root {
+      --bg-outer: #03050a;
+      --bg-deep: #060911;
+      --bg-surface: #0f172a;
+      --glass-bg: rgba(15, 23, 42, 0.58);
+      --glass-bg-strong: rgba(10, 15, 28, 0.82);
+      --glass-border: rgba(212, 175, 55, 0.22);
+      --glass-border-soft: rgba(255, 255, 255, 0.08);
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #818cf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+      --font-editorial: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --app-width: 460px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body.lock-scroll {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* =====================================================================
+       2. DESKTOP FRAME & AMBIENT AURORA BACKGROUND
+    ===================================================================== */
+    .desktop-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(129, 140, 248, 0.08), transparent 55%),
+        var(--bg-outer);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--app-width);
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg-deep);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      overflow-x: hidden;
+      padding-bottom: 104px;
+    }
+
+    /* Ambient Aurora Glow inside App */
+    .aurora-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--app-width);
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      opacity: 0.35;
+      animation: auroraFloat 14s ease-in-out infinite alternate;
+    }
+
+    .aurora-blob.gold {
+      width: 260px;
+      height: 260px;
+      background: var(--gold);
+      top: -60px;
+      left: -80px;
+    }
+
+    .aurora-blob.blue {
+      width: 280px;
+      height: 280px;
+      background: var(--accent-blue);
+      bottom: 10%;
+      right: -100px;
+      animation-delay: -5s;
+    }
+
+    .aurora-blob.indigo {
+      width: 220px;
+      height: 220px;
+      background: var(--accent-indigo);
+      top: 42%;
+      left: 50%;
+      animation-delay: -9s;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.1); }
+      100% { transform: translate(-16px, 28px) scale(0.95); }
+    }
+
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--app-width);
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.65;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* =====================================================================
+       3. TYPOGRAPHY & REUSABLE GLASS COMPONENTS
+    ===================================================================== */
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 55%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-top: 8px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-card.gold-border {
+      border-color: var(--glass-border);
+    }
+
+    .gold-divider {
+      width: 64px;
+      height: 1px;
+      margin: 16px auto;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold) 0%, #b89122 100%);
+      color: #060911;
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.2);
+      transform: translateY(-1px);
+    }
+
+    section {
+      padding: 64px 20px;
+      position: relative;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       4. COVER / AMPLOP PEMBUKA DINAMIS
+    ===================================================================== */
+    #cover-overlay {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--app-width);
+      height: 100vh;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 56px 28px 48px;
+      text-align: center;
+      background:
+        linear-gradient(180deg, rgba(6, 9, 17, 0.55) 0%, rgba(6, 9, 17, 0.78) 55%, rgba(6, 9, 17, 0.96) 100%),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85') center/cover no-repeat;
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.9s;
+    }
+
+    #cover-overlay.opened {
+      opacity: 0;
+      transform: translateX(-50%) scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-couple {
+      font-family: var(--font-serif);
+      font-size: 2.75rem;
+      font-weight: 600;
+      line-height: 1.1;
+      margin-top: 12px;
+      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 60%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-guest-box {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .cover-guest-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .cover-guest-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: #fff;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       5. HERO & COUNTDOWN TIMER
+    ===================================================================== */
+    #home {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 72px;
+    }
+
+    .hero-arch {
+      width: 220px;
+      height: 290px;
+      border-radius: 140px 140px 24px 24px;
+      padding: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.2), transparent);
+      margin-bottom: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 134px 134px 18px 18px;
+    }
+
+    .hero-names {
+      font-family: var(--font-serif);
+      font-size: 2.85rem;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #fff 0%, var(--gold-light) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-date {
+      font-family: var(--font-editorial);
+      font-size: 1.25rem;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      margin-top: 10px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      margin-top: 26px;
+    }
+
+    .countdown-item {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px 6px;
+      backdrop-filter: blur(14px);
+    }
+
+    .countdown-num {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .countdown-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       6. MEMPELAI & LOVE STORY TIMELINE
+    ===================================================================== */
+    .quote-box {
+      text-align: center;
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      margin-bottom: 32px;
+    }
+
+    .couple-card {
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .couple-photo {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      padding: 4px;
+      background: var(--bg-deep);
+      margin: 0 auto 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .couple-name {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--gold-light);
+    }
+
+    .couple-parents {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 8px 0 16px;
+    }
+
+    .ampersand-sep {
+      font-family: var(--font-editorial);
+      font-size: 2.6rem;
+      color: var(--gold);
+      text-align: center;
+      margin: 14px 0;
+      font-style: italic;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      margin-top: 28px;
+      padding-left: 24px;
+      border-left: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
+    }
+
+    .timeline-year {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      margin: 4px 0 6px;
+      color: #fff;
+    }
+
+    .timeline-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* =====================================================================
+       7. DETAIL ACARA
+    ===================================================================== */
+    .event-card {
+      text-align: center;
+      margin-top: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+      margin-bottom: 12px;
+    }
+
+    .event-date {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .event-time {
+      font-size: 0.9rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin: 6px 0 12px;
+    }
+
+    .event-venue {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+    }
+
+    .event-address {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 6px 0 18px;
+    }
+
+    .event-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       8. GALERI & LIGHTBOX
+    ===================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      aspect-ratio: 4/5;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16/10;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.94);
+      backdrop-filter: blur(12px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    #lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    #lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       9. AMPLOP DIGITAL (KARTU DEBIT GLASSMORPHISM)
+    ===================================================================== */
+    .bank-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: 16px;
+      background:
+        linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(15, 23, 42, 0.85) 55%, rgba(56, 189, 248, 0.14) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+
+    .bank-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .bank-chip {
+      width: 38px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f3e5ab, #b89122);
+      opacity: 0.9;
+    }
+
+    .bank-name {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .bank-number {
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .bank-holder {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* =====================================================================
+       10. RSVP & DAFTAR UCAPAN
+    ===================================================================== */
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(6, 9, 17, 0.72);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    .wishes-list {
+      margin-top: 24px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wishes-list::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .wishes-list::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.4);
+      border-radius: 4px;
+    }
+
+    .wish-item {
+      background: rgba(6, 9, 17, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+    }
+
+    .wish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .wish-name {
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--gold-light);
+    }
+
+    .wish-badge {
+      font-size: 0.64rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .wish-badge.hadir { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .wish-badge.tidak { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+    .wish-badge.ragu { background: rgba(251, 191, 36, 0.16); color: #fde68a; }
+
+    .wish-message {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    /* =====================================================================
+       11. FLOATING MUSIC CONTROLLER (VINYL) & BOTTOM NAV
+    ===================================================================== */
+    #music-btn {
+      position: fixed;
+      bottom: 86px;
+      right: max(16px, calc(50% - var(--app-width)/2 + 16px));
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #1e293b 0%, #060911 70%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      color: var(--gold-light);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    #music-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #music-btn.playing {
+      animation: spinVinyl 6s linear infinite;
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    #yt-player-container {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      left: -9999px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: calc(var(--app-width) - 28px);
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 999px;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 10px;
+      z-index: 55;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    }
+
+    .nav-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: color 0.25s;
+    }
+
+    .nav-link.active, .nav-link:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-link svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      z-index: 300;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 36px;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+    }
+  </style>
+</head>
+<body class="lock-scroll">
+
+  <!-- Desktop Background -->
+  <div class="desktop-backdrop"></div>
+
+  <!-- Cover / Amplop Pembuka Dinamis -->
+  <div id="cover-overlay">
+    <div>
+      <span class="eyebrow">The Wedding Of</span>
+      <h1 class="cover-couple" id="cover-couple-names">Dimas & Nadya</h1>
+      <p style="font-size: 0.82rem; color: #cbd5e1; margin-top: 8px; letter-spacing: 0.14em;" id="cover-date">28 . 02 . 2027</p>
+    </div>
+
+    <div style="width: 100%;">
+      <div class="cover-guest-box">
+        <p class="cover-guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <p class="cover-guest-name" id="guest-name-display">Tamu Undangan</p>
+        <p style="font-size: 0.72rem; color: var(--text-muted); margin-top: 6px;">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+      </div>
+      <button id="btn-open-invitation" class="btn-primary" style="width: 100%;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        Buka Undangan
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Mobile-First App Shell -->
+  <div class="app-shell">
+    <!-- Ambient Aurora & Particles -->
+    <div class="aurora-layer">
+      <div class="aurora-blob gold"></div>
+      <div class="aurora-blob blue"></div>
+      <div class="aurora-blob indigo"></div>
+    </div>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="content-layer">
+      <!-- 1. HERO & COUNTDOWN -->
+      <section id="home">
+        <div class="hero-arch reveal">
+          <img id="hero-photo" src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85" alt="Foto Mempelai" />
+        </div>
+        <span class="eyebrow reveal">Save The Date</span>
+        <h2 class="hero-names reveal" id="hero-couple-names">Dimas &amp; Nadya</h2>
+        <p class="hero-date reveal" id="hero-date-text">Minggu, 28 Februari 2027</p>
+
+        <div class="countdown-grid reveal">
+          <div class="countdown-item">
+            <div class="countdown-num" id="cd-days">00</div>
+            <div class="countdown-label">Hari</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-num" id="cd-hours">00</div>
+            <div class="countdown-label">Jam</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-num" id="cd-minutes">00</div>
+            <div class="countdown-label">Menit</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-num" id="cd-seconds">00</div>
+            <div class="countdown-label">Detik</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PROFIL MEMPELAI & LOVE STORY -->
+      <section id="mempelai">
+        <div class="quote-box reveal">
+          “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya.”
+          <div style="font-family: var(--font-sans); font-style: normal; font-size: 0.72rem; letter-spacing: 0.16em; color: var(--gold); margin-top: 10px;">QS. AR-RUM : 21</div>
+        </div>
+
+        <div class="glass-card gold-border couple-card reveal">
+          <img id="groom-photo" class="couple-photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=85" alt="Mempelai Pria" />
+          <h3 class="couple-name" id="groom-name">Dimas Pratama Putra</h3>
+          <p class="couple-parents" id="groom-parents">Putra pertama dari<br />Bpk. H. Hendra Wijaya &amp; Ibu Hj. Ratna Kusuma</p>
+          <a id="groom-ig" href="https://instagram.com" target="_blank" rel="noopener" class="btn-outline">@dimaspratama</a>
+        </div>
+
+        <div class="ampersand-sep reveal">&amp;</div>
+
+        <div class="glass-card gold-border couple-card reveal">
+          <img id="bride-photo" class="couple-photo" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=85" alt="Mempelai Wanita" />
+          <h3 class="couple-name" id="bride-name">Nadya Azzahra Putri</h3>
+          <p class="couple-parents" id="bride-parents">Putri kedua dari<br />Bpk. Dr. Arif Santoso &amp; Ibu Dra. Siti Aminah</p>
+          <a id="bride-ig" href="https://instagram.com" target="_blank" rel="noopener" class="btn-outline">@nadyaazzahra</a>
+        </div>
+
+        <!-- Love Story Timeline -->
+        <div class="glass-card reveal" style="margin-top: 32px;">
+          <span class="eyebrow">Our Journey</span>
+          <h3 class="section-title" style="font-size: 1.6rem;">Love Story</h3>
+          <div class="timeline" id="love-story-list"></div>
+        </div>
+      </section>
+
+      <!-- 3. DETAIL ACARA -->
+      <section id="acara" style="text-align: center;">
+        <span class="eyebrow reveal">Wedding Events</span>
+        <h2 class="section-title reveal">Waktu &amp; Lokasi</h2>
+        <p class="section-desc reveal">Merupakan kehormatan bagi kami atas kehadiran serta doa restu Anda.</p>
+
+        <div class="glass-card gold-border event-card reveal">
+          <span class="event-badge">Akad Nikah</span>
+          <div class="event-date" id="akad-date">Minggu, 28 Februari 2027</div>
+          <div class="event-time" id="akad-time">08.00 – 10.00 WIB</div>
+          <div class="event-venue" id="akad-venue">Masjid Agung Al-Falah</div>
+          <p class="event-address" id="akad-address">Jl. Jenderal Sudirman No. 45, Gondokusuman, Yogyakarta</p>
+          <div class="event-actions">
+            <a id="btn-calendar-akad" href="#" target="_blank" rel="noopener" class="btn-outline">Simpan Kalender</a>
+            <a id="btn-maps-akad" href="#" target="_blank" rel="noopener" class="btn-primary" style="padding: 11px 20px; font-size: 0.78rem;">Petunjuk Lokasi</a>
+          </div>
+        </div>
+
+        <div class="glass-card gold-border event-card reveal">
+          <span class="event-badge">Resepsi Pernikahan</span>
+          <div class="event-date" id="resepsi-date">Minggu, 28 Februari 2027</div>
+          <div class="event-time" id="resepsi-time">11.00 – 14.00 WIB</div>
+          <div class="event-venue" id="resepsi-venue">Grand Ballroom Royal Ambarrukmo</div>
+          <p class="event-address" id="resepsi-address">Jl. Laksda Adisucipto No. 81, Caturtunggal, Sleman, Yogyakarta</p>
+          <div class="event-actions">
+            <a id="btn-calendar-resepsi" href="#" target="_blank" rel="noopener" class="btn-outline">Simpan Kalender</a>
+            <a id="btn-maps-resepsi" href="#" target="_blank" rel="noopener" class="btn-primary" style="padding: 11px 20px; font-size: 0.78rem;">Petunjuk Lokasi</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. GALERI INTERAKTIF -->
+      <section id="galeri" style="text-align: center;">
+        <span class="eyebrow reveal">Prewedding Moments</span>
+        <h2 class="section-title reveal">Galeri Bahagia</h2>
+        <div class="gallery-grid reveal" id="gallery-container"></div>
+      </section>
+
+      <!-- 5. AMPLOP DIGITAL -->
+      <section id="hadiah" style="text-align: center;">
+        <span class="eyebrow reveal">Wedding Gift</span>
+        <h2 class="section-title reveal">Amplop Digital</h2>
+        <p class="section-desc reveal">Doa restu Anda adalah karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya secara cashless.</p>
+        <div id="bank-cards-container" class="reveal"></div>
+      </section>
+
+      <!-- 6. RSVP & UCAPAN DOA -->
+      <section id="rsvp" style="text-align: center;">
+        <span class="eyebrow reveal">RSVP &amp; Wishes</span>
+        <h2 class="section-title reveal">Konfirmasi &amp; Ucapan</h2>
+        <div class="glass-card gold-border reveal" style="margin-top: 20px;">
+          <form id="rsvp-form">
+            <div class="form-group">
+              <label class="form-label" for="rsvp-name">Nama Lengkap</label>
+              <input id="rsvp-name" type="text" class="form-control" placeholder="Masukkan nama Anda" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rsvp-status">Status Kehadiran</label>
+              <select id="rsvp-status" class="form-control" required>
+                <option value="Hadir">Hadir</option>
+                <option value="Tidak Hadir">Tidak Hadir</option>
+                <option value="Masih Ragu">Masih Ragu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rsvp-guests">Jumlah Tamu</label>
+              <select id="rsvp-guests" class="form-control">
+                <option value="1">1 Orang</option>
+                <option value="2" selected>2 Orang</option>
+                <option value="3">3 Orang</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rsvp-message">Ucapan &amp; Doa</label>
+              <textarea id="rsvp-message" rows="3" class="form-control" placeholder="Tuliskan doa terbaik untuk kedua mempelai..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 6px;">Kirim Konfirmasi &amp; Ucapan</button>
+          </form>
+
+          <div class="wishes-list" id="wishes-container"></div>
+        </div>
+      </section>
+
+      <footer>
+        <p style="font-family: var(--font-serif); font-size: 1.25rem; color: var(--gold-light); margin-bottom: 6px;" id="footer-names">Dimas &amp; Nadya</p>
+        <p>Terima kasih atas doa restu &amp; kehadirannya.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Hidden YouTube Player Container -->
+  <div id="yt-player-container"><div id="yt-player"></div></div>
+
+  <!-- Floating Vinyl Music Controller -->
+  <button id="music-btn" aria-label="Play or Pause Music" title="Putar/Jeda Musik">
+    <svg id="music-icon-play" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+  </button>
+
+  <!-- Floating Bottom Nav -->
+  <nav class="bottom-nav" aria-label="Navigasi Undangan">
+    <a href="#home" class="nav-link active">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#mempelai" class="nav-link">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7-4.35-9.5-8.5C.5 8.5 3.5 5 7 5c2 0 3.7 1.1 5 2.8C13.3 6.1 15 5 17 5c3.5 0 6.5 3.5 4.5 7.5C19 16.65 12 21 12 21z"/></svg>
+      <span>Mempelai</span>
+    </a>
+    <a href="#acara" class="nav-link">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Acara</span>
+    </a>
+    <a href="#galeri" class="nav-link">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span>Galeri</span>
+    </a>
+    <a href="#rsvp" class="nav-link">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      <span>RSVP</span>
+    </a>
+  </nav>
+
+  <!-- Lightbox Popup -->
+  <div id="lightbox">
+    <button id="lightbox-close" aria-label="Tutup">&times;</button>
+    <img id="lightbox-img" src="" alt="Preview Foto" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast">Berhasil disalin!</div>
+
+  <!-- =====================================================================
+       SCRIPT: SUPABASE INTEGRATION, YOUTUBE API, INTERACTIONS & FALLBACK
+  ===================================================================== -->
+  <script>
+    // 1. Default Luxury Demo Data (Fallback jika tanpa ?slug=)
+    const DEMO_DATA = {
+      coupleShort: "Dimas & Nadya",
+      dateShort: "28 . 02 . 2027",
+      dateDisplay: "Minggu, 28 Februari 2027",
+      targetISO: "2027-02-28T08:00:00+07:00",
+      youtube_url: "https://www.youtube.com/watch?v=450p7goxZqg",
+      heroPhoto: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85",
+      groom: {
+        name: "Dimas Pratama Putra",
+        parents: "Putra pertama dari<br />Bpk. H. Hendra Wijaya & Ibu Hj. Ratna Kusuma",
+        ig: "https://instagram.com",
+        igLabel: "@dimaspratama",
+        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=85"
+      },
+      bride: {
+        name: "Nadya Azzahra Putri",
+        parents: "Putri kedua dari<br />Bpk. Dr. Arif Santoso & Ibu Dra. Siti Aminah",
+        ig: "https://instagram.com",
+        igLabel: "@nadyaazzahra",
+        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=85"
+      },
+      story: [
+        { year: "2021", title: "Pertemuan Pertama", text: "Berawal dari sebuah seminar arsitektur di Yogyakarta, percakapan singkat tentang kopi dan seni menjadi awal cerita kami." },
+        { year: "2023", title: "Tumbuh Bersama", text: "Menjalani dua tahun penuh tawa, saling mendukung karier dan impian, serta belajar memahami arti rumah yang sesungguhnya." },
+        { year: "2026", title: "Momen Lamaran", text: "Di bawah senja Pantai Parangtritis yang tenang, sebuah cincin dan janji suci mengikat langkah kami menuju pelaminan." }
+      ],
+      akad: {
+        date: "Minggu, 28 Februari 2027",
+        time: "08.00 – 10.00 WIB",
+        venue: "Masjid Agung Al-Falah",
+        address: "Jl. Jenderal Sudirman No. 45, Gondokusuman, Yogyakarta",
+        mapsUrl: "https://maps.google.com/?q=Yogyakarta",
+        calStart: "20270228T010000Z",
+        calEnd: "20270228T030000Z"
+      },
+      resepsi: {
+        date: "Minggu, 28 Februari 2027",
+        time: "11.00 – 14.00 WIB",
+        venue: "Grand Ballroom Royal Ambarrukmo",
+        address: "Jl. Laksda Adisucipto No. 81, Caturtunggal, Sleman, Yogyakarta",
+        mapsUrl: "https://maps.google.com/?q=Royal+Ambarrukmo+Yogyakarta",
+        calStart: "20270228T040000Z",
+        calEnd: "20270228T070000Z"
+      },
+      gallery: [
+        { url: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85", wide: true },
+        { url: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85" },
+        { url: "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=85" },
+        { url: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=85" },
+        { url: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=700&q=85" }
+      ],
+      gifts: [
+        { bank: "BCA", number: "7310 8849 2210", holder: "Dimas Pratama Putra" },
+        { bank: "MANDIRI", number: "1370 0194 5528 3", holder: "Nadya Azzahra Putri" }
+      ],
+      initialWishes: [
+        { name: "Budi Santoso & Keluarga", status: "Hadir", message: "Barakallah Dimas & Nadya! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Sampai jumpa di Jogja!" },
+        { name: "Clarissa Wijaya", status: "Hadir", message: "Happy wedding lovely couple! Can't wait to celebrate your special day." },
+        { name: "Raka Pratama", status: "Masih Ragu", message: "Selamat menempuh hidup baru bro! Semoga lancar sampai hari H, diusahakan hadir." }
+      ]
+    };
+
+    // Helper: URL Params
+    const params = new URLSearchParams(window.location.search);
+    const guestParam = params.get("to");
+    const slugParam = params.get("slug");
+    const STORAGE_KEY = `rsvp_wishes_${slugParam || "demo_eksklusif"}`;
+
+    let currentData = { ...DEMO_DATA };
+    let ytPlayer = null;
+    let isPlaying = false;
+    let pendingAutoPlay = false;
+
+    // 2. Dynamic Guest Name from ?to=
+    if (guestParam && guestParam.trim()) {
+      const cleanName = decodeURIComponent(guestParam.replace(/\+/g, " "));
+      document.getElementById("guest-name-display").textContent = cleanName;
+      document.getElementById("rsvp-name").value = cleanName;
+    }
+
+    // 3. Extract YouTube Video ID
+    function extractYouTubeId(url) {
+      if (!url) return "450p7goxZqg";
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : "450p7goxZqg";
+    }
+
+    // 4. Optional Supabase Fetch from ../../assets/js/config.js
+    async function loadClientData() {
+      if (!slugParam) return renderAll(currentData);
+      try {
+        const mod = await import("../../assets/js/config.js");
+        const supabase = mod.supabase || mod.default;
+        if (supabase && typeof supabase.from === "function") {
+          const { data, error } = await supabase
+            .from("pesanan_undangan")
+            .select("*")
+            .eq("slug", slugParam)
+            .single();
+          if (!error && data) {
+            currentData.youtube_url = data.youtube_url || currentData.youtube_url;
+            if (data.nama_pria && data.nama_wanita) {
+              currentData.coupleShort = `${data.nama_pria} & ${data.nama_wanita}`;
+              currentData.groom.name = data.nama_pria;
+              currentData.bride.name = data.nama_wanita;
+            }
+            if (data.tanggal_acara) {
+              currentData.targetISO = data.tanggal_acara;
+            }
+          }
+        }
+      } catch (_err) {
+        // Fallback diam-diam ke data demo jika config.js belum tersedia
+      }
+      renderAll(currentData);
+    }
+
+    // 5. Render UI
+    function buildGCalLink(title, details, location, start, end) {
+      const base = "https://calendar.google.com/calendar/render?action=TEMPLATE";
+      return `${base}&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}&dates=${start}/${end}`;
+    }
+
+    function renderAll(d) {
+      document.getElementById("cover-couple-names").textContent = d.coupleShort;
+      document.getElementById("cover-date").textContent = d.dateShort;
+      document.getElementById("hero-couple-names").textContent = d.coupleShort;
+      document.getElementById("hero-date-text").textContent = d.dateDisplay;
+      document.getElementById("footer-names").textContent = d.coupleShort;
+      document.getElementById("hero-photo").src = d.heroPhoto;
+
+      document.getElementById("groom-photo").src = d.groom.photo;
+      document.getElementById("groom-name").textContent = d.groom.name;
+      document.getElementById("groom-parents").innerHTML = d.groom.parents;
+      document.getElementById("groom-ig").href = d.groom.ig;
+      document.getElementById("groom-ig").textContent = d.groom.igLabel;
+
+      document.getElementById("bride-photo").src = d.bride.photo;
+      document.getElementById("bride-name").textContent = d.bride.name;
+      document.getElementById("bride-parents").innerHTML = d.bride.parents;
+      document.getElementById("bride-ig").href = d.bride.ig;
+      document.getElementById("bride-ig").textContent = d.bride.igLabel;
+
+      // Love Story
+      document.getElementById("love-story-list").innerHTML = d.story.map(s => `
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-year">${s.year}</div>
+          <div class="timeline-title">${s.title}</div>
+          <p class="timeline-text">${s.text}</p>
+        </div>
+      `).join("");
+
+      // Events
+      document.getElementById("akad-date").textContent = d.akad.date;
+      document.getElementById("akad-time").textContent = d.akad.time;
+      document.getElementById("akad-venue").textContent = d.akad.venue;
+      document.getElementById("akad-address").textContent = d.akad.address;
+      document.getElementById("btn-maps-akad").href = d.akad.mapsUrl;
+      document.getElementById("btn-calendar-akad").href = buildGCalLink(
+        `Akad Nikah ${d.coupleShort}`,
+        `Mohon doa restu pada acara Akad Nikah ${d.coupleShort}.`,
+        `${d.akad.venue}, ${d.akad.address}`,
+        d.akad.calStart,
+        d.akad.calEnd
+      );
+
+      document.getElementById("resepsi-date").textContent = d.resepsi.date;
+      document.getElementById("resepsi-time").textContent = d.resepsi.time;
+      document.getElementById("resepsi-venue").textContent = d.resepsi.venue;
+      document.getElementById("resepsi-address").textContent = d.resepsi.address;
+      document.getElementById("btn-maps-resepsi").href = d.resepsi.mapsUrl;
+      document.getElementById("btn-calendar-resepsi").href = buildGCalLink(
+        `Resepsi Pernikahan ${d.coupleShort}`,
+        `Acara Resepsi Pernikahan ${d.coupleShort}.`,
+        `${d.resepsi.venue}, ${d.resepsi.address}`,
+        d.resepsi.calStart,
+        d.resepsi.calEnd
+      );
+
+      // Gallery
+      document.getElementById("gallery-container").innerHTML = d.gallery.map(g => `
+        <div class="gallery-item ${g.wide ? "wide" : ""}" onclick="openLightbox('${g.url}')">
+          <img src="${g.url}" alt="Prewedding Gallery" loading="lazy" />
+        </div>
+      `).join("");
+
+      // Bank Cards
+      document.getElementById("bank-cards-container").innerHTML = d.gifts.map(g => `
+        <div class="bank-card">
+          <div class="bank-card-top">
+            <div class="bank-chip"></div>
+            <div class="bank-name">${g.bank}</div>
+          </div>
+          <div class="bank-number">${g.number}</div>
+          <div class="bank-holder">a.n. ${g.holder}</div>
+          <button class="btn-outline" style="width: 100%;" onclick="copyRekening('${g.number.replace(/\s+/g, "")}')">
+            Salin Nomor Rekening
+          </button>
+        </div>
+      `).join("");
+
+      // Wishes
+      renderWishes();
+    }
+
+    // 6. Countdown Real-time
+    function updateCountdown() {
+      const target = new Date(currentData.targetISO).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(secs).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 7. Toast & Copy Rekening
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    window.copyRekening = function (number) {
+      navigator.clipboard.writeText(number)
+        .then(() => showToast("Berhasil disalin!"))
+        .catch(() => showToast("Nomor: " + number));
+    };
+
+    // 8. Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    window.openLightbox = function (src) {
+      lightboxImg.src = src;
+      lightbox.classList.add("active");
+    };
+    document.getElementById("lightbox-close").onclick = () => lightbox.classList.remove("active");
+    lightbox.onclick = (e) => { if (e.target === lightbox) lightbox.classList.remove("active"); };
+
+    // 9. RSVP & Wishes (LocalStorage Fallback)
+    function getStoredWishes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) && saved.length ? saved : DEMO_DATA.initialWishes;
+      } catch {
+        return DEMO_DATA.initialWishes;
+      }
+    }
+
+    function renderWishes() {
+      const list = getStoredWishes();
+      document.getElementById("wishes-container").innerHTML = list.map(w => {
+        const cls = w.status === "Hadir" ? "hadir" : w.status === "Tidak Hadir" ? "tidak" : "ragu";
+        return `
+          <div class="wish-item">
+            <div class="wish-header">
+              <span class="wish-name">${escapeHtml(w.name)}</span>
+              <span class="wish-badge ${cls}">${escapeHtml(w.status)}</span>
+            </div>
+            <p class="wish-message">${escapeHtml(w.message)}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("rsvp-name").value.trim();
+      const status = document.getElementById("rsvp-status").value;
+      const message = document.getElementById("rsvp-message").value.trim();
+      if (!name || !message) return;
+
+      const updated = [{ name, status, message }, ...getStoredWishes()];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      renderWishes();
+      document.getElementById("rsvp-message").value = "";
+      showToast("Terima kasih atas ucapan & konfirmasinya!");
+    });
+
+    // 10. YouTube IFrame API & Cover Button
+    const ytScript = document.createElement("script");
+    ytScript.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(ytScript);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("yt-player", {
+        height: "1",
+        width: "1",
+        videoId: extractYouTubeId(currentData.youtube_url),
+        playerVars: { autoplay: 0, loop: 1, controls: 0, playsinline: 1 },
+        events: {
+          onReady: () => {
+            if (pendingAutoPlay) toggleMusic(true);
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.ENDED) ytPlayer.playVideo();
+          }
+        }
+      });
+    };
+
+    const musicBtn = document.getElementById("music-btn");
+    function toggleMusic(forcePlay = false) {
+      if (!ytPlayer || typeof ytPlayer.playVideo !== "function") {
+        pendingAutoPlay = true;
+        return;
+      }
+      if (forcePlay || !isPlaying) {
+        ytPlayer.playVideo();
+        isPlaying = true;
+        musicBtn.classList.add("playing");
+      } else {
+        ytPlayer.pauseVideo();
+        isPlaying = false;
+        musicBtn.classList.remove("playing");
+      }
+    }
+    musicBtn.addEventListener("click", () => toggleMusic());
+
+    document.getElementById("btn-open-invitation").addEventListener("click", () => {
+      document.getElementById("cover-overlay").classList.add("opened");
+      document.body.classList.remove("lock-scroll");
+      musicBtn.classList.add("visible");
+      toggleMusic(true);
+    });
+
+    // 11. Scroll Reveal & Active Bottom Nav
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sections = document.querySelectorAll("section[id]");
+    window.addEventListener("scroll", () => {
+      let current = "home";
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 220) current = sec.id;
+      });
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${current}`));
+    }, { passive: true });
+
+    // 12. Ambient Floating Light Particles
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth || 460;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    for (let i = 0; i < 28; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.6,
+        vy: Math.random() * 0.35 + 0.12,
+        vx: (Math.random() - 0.5) * 0.18,
+        a: Math.random() * 0.55 + 0.2
+      });
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.y -= p.vy;
+        p.x += p.vx;
+        if (p.y < -5) { p.y = canvas.height + 5; p.x = Math.random() * canvas.width; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 229, 171, ${p.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Init
+    loadClientData();
+  </script>
+</body>
+</html>
