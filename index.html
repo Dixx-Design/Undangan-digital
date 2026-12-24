@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imam Mawardi — Undangan Digital &amp; Solusi Kreatif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #060911;
+      --bg-card: rgba(30, 41, 59, 0.72);
+      --bg-card-solid: #111827;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.1) 0%, transparent 45%);
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 9, 17, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-outline {
+      background: rgba(30, 41, 59, 0.55);
+      color: var(--text-main);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 84px 0 68px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Section Header */
+    section { padding: 56px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Grid Katalog Unggulan */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .tema-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tema-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .tema-thumb {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      background: #0f172a;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .tema-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tema-kat {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(6, 9, 17, 0.78);
+      backdrop-filter: blur(6px);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tema-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .tema-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .tema-price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-now {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .price-old {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .tema-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .tema-actions a {
+      justify-content: center;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    /* Card Layanan & Alur */
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .info-card h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .info-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* CTA Box */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 40px 28px;
+      text-align: center;
+      margin: 24px 0 64px;
+    }
+
+    .cta-box h2 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 520px;
+      margin: 0 auto 22px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Loading & Empty */
+    .state-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 56px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">Imam Mawardi<span>.</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="katalog.html">Katalog Undangan</a>
+        <a href="portofolio.html">Portofolio</a>
+      </nav>
+      <a id="navWaBtn" href="#" target="_blank" rel="noopener" class="btn-primary">Pesan via WA</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">
+        <span class="dot-live"></span>
+        Siap Menerima Pesanan &amp; Proyek Kustom
+      </div>
+      <h1>Undangan Digital Elegan &amp; <span>Solusi Visual Kreatif</span></h1>
+      <p>
+        Pilih tema undangan digital siap pakai yang ringan dan responsif, atau diskusikan kebutuhan desain grafis dan pengembangan website untuk acaramu.
+      </p>
+      <div class="hero-actions">
+        <a href="katalog.html" class="btn-primary">Lihat Katalog Undangan →</a>
+        <a href="portofolio.html" class="btn-outline">Lihat Portofolio</a>
+      </div>
+    </section>
+
+    <!-- 3 Tema Unggulan dari Supabase -->
+    <section id="unggulan">
+      <div class="section-head">
+        <div>
+          <h2>Tema Undangan Pilihan</h2>
+          <p>Desain terpopuler yang langsung siap digunakan untuk acara pernikahan maupun syukuran.</p>
+        </div>
+        <a href="katalog.html" class="btn-outline">Lihat Semua Tema →</a>
+      </div>
+
+      <div class="grid-3" id="featuredGrid">
+        <div class="state-msg">Memuat tema unggulan...</div>
+      </div>
+    </section>
+
+    <!-- Layanan Lainnya -->
+    <section id="layanan">
+      <div class="section-head">
+        <div>
+          <h2>Layanan yang Tersedia</h2>
+          <p>Satu tempat untuk kebutuhan undangan digital, identitas visual, dan website.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="info-card">
+          <div class="step-num">01</div>
+          <h3>Undangan Digital</h3>
+          <p>Tersedia paket terima beres maupun paket eksklusif dengan akses edit data mandiri dan custom backsound YouTube.</p>
+        </div>
+        <div class="info-card">
+          <div class="step-num">02</div>
+          <h3>Desain Grafis &amp; Promosi</h3>
+          <p>Pembuatan poster acara, infografis, konten media sosial, logo, dan materi cetak yang rapi dan komunikatif.</p>
+        </div>
+        <div class="info-card">
+          <div class="step-num">03</div>
+          <h3>Web Development</h3>
+          <p>Pengembangan portal berita, profil organisasi, dan landing page modern berbasis WordPress, Blogger, atau custom HTML/CSS.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alur Pemesanan -->
+    <section id="cara-order">
+      <div class="section-head">
+        <div>
+          <h2>Cara Pemesanan Mudah</h2>
+          <p>Proses simpel tanpa ribet dari pilih tema sampai siap dibagikan.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="info-card">
+          <div class="step-num">1</div>
+          <h3>Pilih Tema</h3>
+          <p>Jelajahi katalog dan coba live demo tema undangan yang paling sesuai dengan konsep acaramu.</p>
+        </div>
+        <div class="info-card">
+          <div class="step-num">2</div>
+          <h3>Kirim atau Isi Data</h3>
+          <p>Kirim detail acara lewat WhatsApp, atau isi langsung lewat form mandiri untuk paket eksklusif.</p>
+        </div>
+        <div class="info-card">
+          <div class="step-num">3</div>
+          <h3>Undangan Siap Sebar</h3>
+          <p>Undangan digitalmu aktif dengan link khusus dan siap dibagikan ke seluruh tamu undangan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Penutup -->
+    <div class="cta-box">
+      <h2>Butuh Tema Kustom atau Tanya Dulu?</h2>
+      <p>Silakan hubungi langsung lewat WhatsApp untuk konsultasi tema, paket harga, atau proyek desain dan website lainnya.</p>
+      <a id="ctaWaBtn" href="#" target="_blank" rel="noopener" class="btn-primary">Konsultasi Gratis via WhatsApp</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Imam Mawardi — Yogyakarta. All rights reserved.</p>
+  </footer>
+
+  <!-- Supabase SDK & Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script>
+    // Set link WhatsApp header & CTA
+    const pesanUmum = 'Halo Imam, saya tertarik dengan undangan digital / layanan desain dan web.';
+    document.getElementById('navWaBtn').href = buatLinkWA(pesanUmum);
+    document.getElementById('ctaWaBtn').href = buatLinkWA('Halo Imam, saya ingin konsultasi mengenai tema undangan digital.');
+
+    // Ambil maksimal 3 tema unggulan dari Supabase
+    async function loadFeaturedTema() {
+      const grid = document.getElementById('featuredGrid');
+      const { data, error } = await supabaseClient
+        .from('katalog_undangan')
+        .select('*')
+        .eq('is_published', true)
+        .eq('is_featured', true)
+        .order('created_at', { ascending: false })
+        .limit(3);
+
+      if (error) {
+        grid.innerHTML = `<div class="state-msg">Gagal memuat katalog: ${error.message}</div>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        grid.innerHTML = `<div class="state-msg">Belum ada tema unggulan yang dipublikasikan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = data.map(item => {
+        const hargaTampil = item.harga_promo || item.harga_normal;
+        const adaPromo = item.harga_promo && item.harga_promo < item.harga_normal;
+        const thumb = item.thumbnail_url
+          ? `<img src="${item.thumbnail_url}" alt="${item.nama_tema}" loading="lazy" />`
+          : `<span>Preview Belum Tersedia</span>`;
+        const linkPesan = buatLinkWA(`Halo Imam, saya ingin memesan undangan digital tema *${item.nama_tema}* (${formatRupiah(hargaTampil)}).`);
+
+        return `
+          <article class="tema-card">
+            <div class="tema-thumb">
+              <span class="tema-kat">${item.kategori}</span>
+              ${thumb}
+            </div>
+            <div class="tema-body">
+              <h3 class="tema-title">${item.nama_tema}</h3>
+              <div class="tema-price">
+                <span class="price-now">${formatRupiah(hargaTampil)}</span>
+                ${adaPromo ? `<span class="price-old">${formatRupiah(item.harga_normal)}</span>` : ''}
+              </div>
+              <div class="tema-actions">
+                <a href="${item.demo_url}" target="_blank" rel="noopener" class="btn-outline">Live Demo</a>
+                <a href="${linkPesan}" target="_blank" rel="noopener" class="btn-primary">Pesan Ini</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    loadFeaturedTema();
+  </script>
+</body>
+</html>
