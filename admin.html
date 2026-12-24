@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Katalog Undangan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #060911;
+      --bg-card: rgba(30, 41, 59, 0.72);
+      --bg-input: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --danger: #f43f5e;
+      --success: #10b981;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 20%, rgba(129, 140, 248, 0.08) 0%, transparent 45%);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Auth / Login Screen */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+
+    .login-card h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-card h1 span { color: var(--accent); }
+
+    .login-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Form Elements */
+    .form-group { margin-bottom: 16px; }
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"],
+    select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus { border-color: var(--accent); }
+
+    input[type="file"] {
+      width: 100%;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px dashed var(--border);
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .check-row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-main);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .check-label input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-block { width: 100%; }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(6, 9, 17, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 16px; color: var(--text-main); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    /* Layout Dashboard */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .panel h2 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* Alerts */
+    .msg {
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .msg-error { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.35); color: #fda4af; }
+    .msg-ok { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+
+    /* Table List */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { color: var(--text-muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .thumb-mini {
+      width: 56px;
+      height: 42px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #0f172a;
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-on { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .badge-off { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
+    .badge-feat { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LAYAR LOGIN -->
+  <div id="loginSection" class="login-wrap">
+    <div class="login-card">
+      <h1>Admin <span>Dashboard</span></h1>
+      <p>Masuk dengan akun admin Supabase untuk mengelola katalog undangan.</p>
+      <div id="loginMsg" class="msg msg-error hidden"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Admin</label>
+          <input type="email" id="loginEmail" required placeholder="admin@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" id="btnLogin" class="btn btn-primary btn-block">Masuk ke Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. LAYAR DASHBOARD -->
+  <div id="appSection" class="hidden">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="admin.html" class="brand">Admin<span>.</span> Katalog Undangan</a>
+        <div class="nav-right">
+          <a href="index.html" target="_blank" class="btn btn-outline btn-sm">Lihat Web ↗</a>
+          <a href="katalog.html" target="_blank" class="btn btn-outline btn-sm">Lihat Katalog ↗</a>
+          <button id="btnLogout" class="btn btn-danger btn-sm">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Form Tambah / Edit -->
+      <section class="panel">
+        <h2>
+          <span id="formTitle">Tambah Tema Baru</span>
+          <button id="btnCancelEdit" class="btn btn-outline btn-sm hidden">Batal</button>
+        </h2>
+
+        <div id="formMsg" class="msg hidden"></div>
+
+        <form id="temaForm">
+          <input type="hidden" id="temaId" />
+          <input type="hidden" id="existingThumbUrl" />
+
+          <div class="form-group">
+            <label for="namaTema">Nama Tema *</label>
+            <input type="text" id="namaTema" required placeholder="Contoh: Floral Sage" />
+          </div>
+
+          <div class="form-group">
+            <label for="kategori">Kategori *</label>
+            <select id="kategori" required>
+              <option value="Minimalis">Minimalis</option>
+              <option value="Modern">Modern</option>
+              <option value="Adat">Adat</option>
+              <option value="Eksklusif">Eksklusif</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="hargaNormal">Harga Normal (Rp) *</label>
+              <input type="number" id="hargaNormal" required min="0" placeholder="150000" />
+            </div>
+            <div class="form-group">
+              <label for="hargaPromo">Harga Promo (Opsional)</label>
+              <input type="number" id="hargaPromo" min="0" placeholder="99000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="demoUrl">Link Live Demo *</label>
+            <input type="text" id="demoUrl" required placeholder="/demo/floral-sage/ atau https://..." />
+          </div>
+
+          <div class="form-group">
+            <label for="thumbFile">Upload Thumbnail (JPG/PNG/WebP)</label>
+            <input type="file" id="thumbFile" accept="image/*" />
+          </div>
+
+          <div class="form-group">
+            <label for="thumbUrlManual">Atau URL Thumbnail Manual (Opsional)</label>
+            <input type="url" id="thumbUrlManual" placeholder="https://..." />
+          </div>
+
+          <div class="check-row">
+            <label class="check-label">
+              <input type="checkbox" id="isPublished" checked />
+              Publish di Katalog
+            </label>
+            <label class="check-label">
+              <input type="checkbox" id="isFeatured" />
+              Featured (Beranda)
+            </label>
+          </div>
+
+          <button type="submit" id="btnSave" class="btn btn-primary btn-block">Simpan Tema</button>
+        </form>
+      </section>
+
+      <!-- Daftar Tema -->
+      <section class="panel">
+        <h2>
+          <span>Daftar Tema (<span id="totalTema">0</span>)</span>
+          <button id="btnRefresh" class="btn btn-outline btn-sm">Muat Ulang</button>
+        </h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Preview</th>
+                <th>Tema</th>
+                <th>Harga</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="temaTableBody">
+              <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Supabase SDK & Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/config.js"></script>
+  <script>
+    const loginSection = document.getElementById('loginSection');
+    const appSection = document.getElementById('appSection');
+    const loginForm = document.getElementById('loginForm');
+    const loginMsg = document.getElementById('loginMsg');
+    const temaForm = document.getElementById('temaForm');
+    const formMsg = document.getElementById('formMsg');
+    const temaTableBody = document.getElementById('temaTableBody');
+
+    let daftarTema = [];
+
+    function showMsg(el, text, isError = false) {
+      el.textContent = text;
+      el.className = 'msg ' + (isError ? 'msg-error' : 'msg-ok');
+      el.classList.remove('hidden');
+    }
+
+    // Cek sesi login saat halaman dibuka
+    async function cekSession() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        loginSection.classList.add('hidden');
+        appSection.classList.remove('hidden');
+        loadTema();
+      } else {
+        loginSection.classList.remove('hidden');
+        appSection.classList.add('hidden');
+      }
+    }
+
+    // Proses Login
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginMsg.classList.add('hidden');
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('btnLogin');
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = 'Masuk ke Dashboard';
+
+      if (error) {
+        showMsg(loginMsg, 'Login gagal: ' + error.message, true);
+        return;
+      }
+      cekSession();
+    });
+
+    // Logout
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      await supabaseClient.auth.signOut();
+      cekSession();
+    });
+
+    // Upload file gambar ke bucket thumbnails
+    async function uploadThumbnail(file) {
+      const ext = file.name.split('.').pop();
+      const fileName = `tema-${Date.now()}.${ext}`;
+      const { error } = await supabaseClient.storage
+        .from('thumbnails')
+        .upload(fileName, file, { upsert: true });
+
+      if (error) throw new Error('Gagal upload gambar: ' + error.message);
+
+      const { data } = supabaseClient.storage
+        .from('thumbnails')
+        .getPublicUrl(fileName);
+
+      return data.publicUrl;
+    }
+
+    // Load semua tema
+    async function loadTema() {
+      const { data, error } = await supabaseClient
+        .from('katalog_undangan')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        temaTableBody.innerHTML = `<tr><td colspan="5" style="color:#fda4af;">Gagal memuat: ${error.message}</td></tr>`;
+        return;
+      }
+
+      daftarTema = data || [];
+      document.getElementById('totalTema').textContent = daftarTema.length;
+
+      if (daftarTema.length === 0) {
+        temaTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:24px;">Belum ada tema. Tambahkan di form sebelah kiri.</td></tr>`;
+        return;
+      }
+
+      temaTableBody.innerHTML = daftarTema.map(item => {
+        const thumbHtml = item.thumbnail_url
+          ? `<img src="${item.thumbnail_url}" class="thumb-mini" alt="${item.nama_tema}" />`
+          : `<div class="thumb-mini" style="display:flex;align-items:center;justify-content:center;font-size:10px;color:#64748b;">No Img</div>`;
+
+        const hargaHtml = item.harga_promo
+          ? `<div style="color:var(--accent);font-weight:700;">${formatRupiah(item.harga_promo)}</div><div style="font-size:11px;color:var(--text-muted);text-decoration:line-through;">${formatRupiah(item.harga_normal)}</div>`
+          : `<div style="font-weight:700;">${formatRupiah(item.harga_normal)}</div>`;
+
+        return `
+          <tr>
+            <td>${thumbHtml}</td>
+            <td>
+              <div style="font-weight:700;">${item.nama_tema}</div>
+              <div style="font-size:11.5px;color:var(--text-muted);">${item.kategori}</div>
+            </td>
+            <td>${hargaHtml}</td>
+            <td>
+              <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
+                <span class="badge ${item.is_published ? 'badge-on' : 'badge-off'}">${item.is_published ? 'Publish' : 'Draft'}</span>
+                ${item.is_featured ? '<span class="badge badge-feat">Featured</span>' : ''}
+              </div>
+            </td>
+            <td>
+              <div class="actions">
+                <button class="btn btn-outline btn-sm" onclick="editTema('${item.id}')">Edit</button>
+                <button class="btn btn-danger btn-sm" onclick="hapusTema('${item.id}', '${item.nama_tema.replace(/'/g, "\\'")}')">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Simpan / Update Tema
+    temaForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formMsg.classList.add('hidden');
+
+      const btn = document.getElementById('btnSave');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const id = document.getElementById('temaId').value;
+        const fileInput = document.getElementById('thumbFile');
+        const urlManual = document.getElementById('thumbUrlManual').value.trim();
+        let thumbnailUrl = document.getElementById('existingThumbUrl').value || null;
+
+        if (fileInput.files && fileInput.files[0]) {
+          thumbnailUrl = await uploadThumbnail(fileInput.files[0]);
+        } else if (urlManual) {
+          thumbnailUrl = urlManual;
+        }
+
+        const promoVal = document.getElementById('hargaPromo').value;
+        const payload = {
+          nama_tema: document.getElementById('namaTema').value.trim(),
+          kategori: document.getElementById('kategori').value,
+          harga_normal: Number(document.getElementById('hargaNormal').value),
+          harga_promo: promoVal ? Number(promoVal) : null,
+          demo_url: document.getElementById('demoUrl').value.trim(),
+          thumbnail_url: thumbnailUrl,
+          is_published: document.getElementById('isPublished').checked,
+          is_featured: document.getElementById('isFeatured').checked
+        };
+
+        let res;
+        if (id) {
+          res = await supabaseClient.from('katalog_undangan').update(payload).eq('id', id);
+        } else {
+          res = await supabaseClient.from('katalog_undangan').insert([payload]);
+        }
+
+        if (res.error) throw res.error;
+
+        showMsg(formMsg, id ? 'Tema berhasil diperbarui.' : 'Tema baru berhasil ditambahkan.');
+        resetForm();
+        loadTema();
+      } catch (err) {
+        showMsg(formMsg, err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Tema';
+      }
+    });
+
+    // Edit Tema
+    window.editTema = function(id) {
+      const item = daftarTema.find(t => t.id === id);
+      if (!item) return;
+
+      document.getElementById('temaId').value = item.id;
+      document.getElementById('existingThumbUrl').value = item.thumbnail_url || '';
+      document.getElementById('namaTema').value = item.nama_tema;
+      document.getElementById('kategori').value = item.kategori;
+      document.getElementById('hargaNormal').value = item.harga_normal;
+      document.getElementById('hargaPromo').value = item.harga_promo || '';
+      document.getElementById('demoUrl').value = item.demo_url;
+      document.getElementById('thumbUrlManual').value = item.thumbnail_url || '';
+      document.getElementById('thumbFile').value = '';
+      document.getElementById('isPublished').checked = !!item.is_published;
+      document.getElementById('isFeatured').checked = !!item.is_featured;
+
+      document.getElementById('formTitle').textContent = 'Edit Tema';
+      document.getElementById('btnCancelEdit').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Hapus Tema
+    window.hapusTema = async function(id, nama) {
+      if (!confirm(`Yakin ingin menghapus tema "${nama}"?`)) return;
+      const { error } = await supabaseClient.from('katalog_undangan').delete().eq('id', id);
+      if (error) {
+        alert('Gagal menghapus: ' + error.message);
+        return;
+      }
+      loadTema();
+    };
+
+    function resetForm() {
+      temaForm.reset();
+      document.getElementById('temaId').value = '';
+      document.getElementById('existingThumbUrl').value = '';
+      document.getElementById('isPublished').checked = true;
+      document.getElementById('isFeatured').checked = false;
+      document.getElementById('formTitle').textContent = 'Tambah Tema Baru';
+      document.getElementById('btnCancelEdit').classList.add('hidden');
+    }
+
+    document.getElementById('btnCancelEdit').addEventListener('click', resetForm);
+    document.getElementById('btnRefresh').addEventListener('click', loadTema);
+
+    cekSession();
+  </script>
+</body>
+</html>
